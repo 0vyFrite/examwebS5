@@ -10,8 +10,8 @@
 |---|---|---|---|---|---|---|
 | 0 | 18/12 11h56 | 2 | Disponibilité (R2) | `cae331e` | réserver le 09/09/2026 -> 13/09/2026 | bungalow occupé |
 | 1 | 18/12 12h20 | 2 | Remises (R8) | `c0b1f11` | réserver le 09/09/2026 -> 24/09/2026 | remise de 15% |
-| 2 | 18/12 14/15 | 2 | Remises (R9) | | | |
-| 3 | | | | | | |
+| 2 | 18/12 14h15 | 2 | Remises (R9) | `171516a` | réserver réserver le 09/09/2026 -> 24/09/2026 pour rakoto@exemple.mg | les 2 remises sont appliquées |
+| 3 | 18/12 14h22 | 2 | Remises (R10) | `171516a` | réserver réserver le 09/09/2026 -> 24/09/2026 pour rakoto@exemple.mg | la remise des 14 nuits est appliquée |
 
 ## Relectures croisées
 
