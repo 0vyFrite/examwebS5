@@ -132,19 +132,25 @@ final class Validation
     public static function controler(PDO $db, array $demande, ?array $bungalow, string $jour): array
     {
         if ($bungalow === null) {
-            return ['Ce bungalow n\'existe pas.'];
+            return ["Ce bungalow n'existe pas."];
         }
+
         $erreurs = self::dates($demande['arrivee'], $demande['depart'], $jour);
         if ($erreurs !== []) {
             return $erreurs;
         }
-        // Les refus de durée, d'adulte et de capacité s'affichent ensemble.
-        return array_merge(
+
+        // R3, R4 : durée, adulte, capacité — cumulables entre eux
+        $erreurs = array_merge(
             self::duree($demande['arrivee'], $demande['depart']),
             self::adulte($demande['adultes']),
-            self::capacite($demande['adultes'], $demande['enfants'], (int) $bungalow['capacite']),
-            self::reservation($db, $demande['arrivee'], $demande['depart'], (int) $bungalow["id"]),
-            self::remises($db, $demande['arrivee'], $demande['depart'], $demande['email'])
+            self::capacite($demande['adultes'], $demande['enfants'], (int) $bungalow['capacite'])
         );
+        if ($erreurs !== []) {
+            return $erreurs;
+        }
+
+        // R2 : disponibilité — seulement si la demande est valide (procédure §2.4)
+        return self::reservation($db, $demande['arrivee'], $demande['depart'], (int) $bungalow['id']);
     }
 }
