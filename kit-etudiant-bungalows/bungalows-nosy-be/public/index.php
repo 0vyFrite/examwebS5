@@ -60,7 +60,6 @@ Flight::route('POST /devis', function () {
     $bungalow = $stmt->fetch() ?: null;
 
     $erreurs = Validation::controler($db, $demande, $bungalow, $jour);
-        $erreurs = Validation::controler($demande, $bungalow, $jour);
     if ($erreurs === []) {
         $erreurs = Validation::sejourMinimal($demande['arrivee'], $demande['depart']);
      
