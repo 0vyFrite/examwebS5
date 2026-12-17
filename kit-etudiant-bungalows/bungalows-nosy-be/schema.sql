@@ -50,3 +50,16 @@ CREATE TABLE remiseSejour (
     valeur      INTEGER NOT NULL,
     sejours     INTEGER NOT NULL
 );
+
+CREATE TABLE taxe (
+    id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    montant  INTEGER NOT NULL,   -- en ariary, par adulte et par nuit
+    nuits    INTEGER NOT NULL    -- nombre de nuits taxées (plafond)
+);
+
+CREATE TABLE acompte (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    pourcentage INTEGER NOT NULL,   -- 30
+    seuil_jours INTEGER NOT NULL,   -- 7 (en dessous → net entier)
+    arrondi     INTEGER NOT NULL    -- 1000 (arrondi au millier supérieur)
+);

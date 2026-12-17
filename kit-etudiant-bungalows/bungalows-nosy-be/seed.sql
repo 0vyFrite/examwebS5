@@ -25,3 +25,9 @@ INSERT INTO remiseNuitee(valeur, nuits) VALUES
 INSERT INTO remiseSejour(valeur, sejours) VALUES
  (5, 2),
  (8, 5);
+
+INSERT INTO taxe(montant, nuits) VALUES
+ (2000, 7);
+
+INSERT INTO acompte(pourcentage, seuil_jours, arrondi) VALUES
+ (30, 7, 1000);
