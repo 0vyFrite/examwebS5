@@ -1,6 +1,8 @@
 <?php
 namespace Bungalows;
 
+use PDO;
+
 final class Validation
 {
     /**
@@ -68,6 +70,34 @@ final class Validation
         return [];
     }
 
+    public static function reservation(PDO $db, string $arrivee, string $depart, int $idBungalow): array
+    {
+        $libre = Disponibilite::estLibre($db, (int) $idBungalow, $arrivee, $depart);
+        if (!$libre) return ["Ce bungalow est réservé"];
+        return [];
+    }
+
+    public static function remises(
+        PDO $db,
+        string $arrivee,
+        string $depart,
+        string $email
+    ): array {
+        $choix = Remise::getRemises($db, $arrivee, $depart, $email);
+
+        if ($choix['pct'] === 0) {
+            return [];
+        }
+
+        $nbNuits = Dates::ecartJours($arrivee, $depart);
+        $nbSejours = Remise::getSejoursPourClient($db, $email, $arrivee);
+
+        if ($choix['type'] === 'longue durée') {
+            return ["$nbNuits nuits : remise de {$choix['pct']}%"];
+        }
+        return ["$nbSejours séjours : remise de {$choix['pct']}%"];
+    }
+
     public static function nuitsMinimum(string $arrivee, string $depart): int
     {
         $minimum = 1;
@@ -99,7 +129,7 @@ final class Validation
      * @param array $demande   champs du formulaire (voir demande() dans public/index.php)
      * @param ?array $bungalow ligne de la table bungalow, ou null si le numéro n'existe pas
      */
-    public static function controler(array $demande, ?array $bungalow, string $jour): array
+    public static function controler(PDO $db, array $demande, ?array $bungalow, string $jour): array
     {
         if ($bungalow === null) {
             return ['Ce bungalow n\'existe pas.'];
@@ -112,7 +142,9 @@ final class Validation
         return array_merge(
             self::duree($demande['arrivee'], $demande['depart']),
             self::adulte($demande['adultes']),
-            self::capacite($demande['adultes'], $demande['enfants'], (int) $bungalow['capacite'])
+            self::capacite($demande['adultes'], $demande['enfants'], (int) $bungalow['capacite']),
+            self::reservation($db, $demande['arrivee'], $demande['depart'], (int) $bungalow["id"]),
+            self::remises($db, $demande['arrivee'], $demande['depart'], $demande['email'])
         );
     }
 }

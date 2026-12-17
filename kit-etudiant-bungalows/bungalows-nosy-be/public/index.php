@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+Flight::set('flight.debug', true);
 
 use Bungalows\Base;
 use Bungalows\Validation;
@@ -56,6 +59,7 @@ Flight::route('POST /devis', function () {
     $stmt->execute([$demande['id_bungalow']]);
     $bungalow = $stmt->fetch() ?: null;
 
+    $erreurs = Validation::controler($db, $demande, $bungalow, $jour);
         $erreurs = Validation::controler($demande, $bungalow, $jour);
     if ($erreurs === []) {
         $erreurs = Validation::sejourMinimal($demande['arrivee'], $demande['depart']);
