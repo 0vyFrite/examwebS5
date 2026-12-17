@@ -9,7 +9,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | 18/12 11h56 | 2 | Disponibilité (R2) | `cae331e` |  |  |
-| 1 | 18/12 12h20 | 2 | Remises (R8) | | | |
+| 1 | 18/12 12h20 | 2 | Remises (R8) | `c0b1f11` | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
