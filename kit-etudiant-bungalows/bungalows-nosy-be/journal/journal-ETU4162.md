@@ -4,6 +4,12 @@
 **Numéro étudiant :** ETU004162
 **Binôme avec :** RAKOTOZANANY Andriamanana Ny Aina Andy (ETU4028)
 
+<<<<<<< HEAD:kit-etudiant-bungalows/bungalows-nosy-be/journal/journal-ETU4162.md
+=======
+**Nom et prénom :** RAKOTOZANANY Andriamanana Ny Aina Andy
+**Numéro étudiant :** ETU4028
+**Binôme avec :** JAOFERA Reginaldo Johane (ETU4162)
+>>>>>>> origin/dev:kit-etudiant-bungalows/bungalows-nosy-be/journal/modele-journal.md
 
 ## Mode d'emploi
 
