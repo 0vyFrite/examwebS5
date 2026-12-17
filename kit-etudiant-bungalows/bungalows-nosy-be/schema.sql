@@ -39,8 +39,14 @@ CREATE TABLE reservation (
 );
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
 
-CREATE TABLE remise (
+CREATE TABLE remiseNuitee (
     id      INTEGER PRIMARY KEY AUTOINCREMENT,
     valeur  INTEGER NOT NULL,
     nuits   INTEGER NOT NULL
+);
+
+CREATE TABLE remiseSejour (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    valeur      INTEGER NOT NULL,
+    sejours     INTEGER NOT NULL
 );

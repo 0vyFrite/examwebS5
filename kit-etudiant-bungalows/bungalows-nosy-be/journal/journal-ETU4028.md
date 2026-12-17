@@ -8,9 +8,9 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | 18/12 11h56 | 2 | Disponibilité (R2) | `cae331e` |  |  |
-| 1 | 18/12 12h20 | 2 | Remises (R8) | `c0b1f11` | | |
-| 2 | | | | | | |
+| 0 | 18/12 11h56 | 2 | Disponibilité (R2) | `cae331e` | réserver le 09/09/2026 -> 13/09/2026 | bungalow occupé |
+| 1 | 18/12 12h20 | 2 | Remises (R8) | `c0b1f11` | réserver le 09/09/2026 -> 24/09/2026 | remise de 15% |
+| 2 | 18/12 14/15 | 2 | Remises (R9) | | | |
 | 3 | | | | | | |
 
 ## Relectures croisées
