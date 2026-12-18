@@ -18,8 +18,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 |11h 44  |R1 | validation.php et DevisController| `5a74462` || |
+| 2 |11h 52|R3 | method capacite() , appel dans controler()| | 5 places nécessaires pour un bungalow de 4 places| |
 | 3 | | | | | | |
 | 4 | | | | | | |
 ## Relectures croisées
