@@ -1,49 +1,43 @@
-# Journal de bord individuel (exemple rempli)
+# Journal de bord individuel
 
-**Nom et prénom :** JAOFERA REGINALDO JOHANE
-**Numéro étudiant :** ETU004162
-**Binôme avec :** RAKOTOZANANY Andriamanana Ny Aina Andy (ETU4028)
+**Nom et prénom :** JAOFERA REGINALDO JOHANE  
+**Numéro étudiant :** ETU004162  
+**Binôme :** RAKOTOZANANY Andriamanana Ny Aina Andy (ETU4028)
 
-## Mode d'emploi
+---
 
-1. Copiez ce modèle sous le nom `journal-ETU` suivi de **votre** numéro, par exemple `journal/journal-ETU1234.md`. Chaque personne du binôme tient **son propre** journal : deux fichiers, aucun conflit à la fusion.
-2. Remplissez-le **au fil du travail**, une ligne par commit important (au moins un par tâche, et un par relecture croisée).
-3. Le hash s'obtient avec `git log --oneline` : recopiez les 7 premiers caractères du commit qui contient le travail décrit. Il n'est connu qu'après le commit : ajoutez-le au journal, puis validez le journal dans le commit suivant.
-4. Validez et poussez le fichier avec le reste (`git push`) : il fait partie du dépôt public.
-
-Messages de commit : une phrase courte en français, à l'infinitif ou au nom. Exemple : `Ajout du contrôle de capacité`.
-
-## Journal
+## 1. Journal de travail
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
-|---|---|---|---|---|---|---|
-| 0 |18 decembre 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 |18 decembre 11h 44  |R1 | validation.php et DevisController| `5a74462` || |
-| 2 |18 decembre 11h 52|R3 | method capacite() , appel dans controler()| `12ca11f` | curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-02-13&adultes=2&enfants=5&jour=2026-12-18" | grep -o '<li>.*</li>' 5 places nécessaires pour un bungalow de 4 places| |
-| 3 |18 decembre 12h04 |R4|fonction adulte et duree |`5295b8f`|curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-03-13&adultes=2&enfants=0&jour=2026-12-18" | grep -o '<li>.*</li>'
-curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-02-13&adultes=0&enfants=1&jour=2026-12-18" | grep -o '<li>.*</li>'
-<li>Le séjour dure 31 nuits : 30 nuits au plus.</li>
-<li>Il faut au moins un adulte.</li>| |
-| 5 |18 decembre 12h50|R5|src/Saisons.php et verif-saisons.php| `4b2be1e`|php -r "require 'vendor/autoload.php'; echo Bungalows\Saisons::coefficient('2027-07-15'), PHP_EOL;""150| |
-| 6 |18 Decembre 13h19| R6|src/tarif.php et verif-tarif.php|`c2dc973`| php verif-tarif.php  OK : 9 cas Sous-total : 612000 (attendu 612000)| |
-| 7 |18 decembre 13h35 |R7| src/validation: function nuitsMinimum et sejourMinimal|``|curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-12-24&depart=2027-12-27&adultes=2&enfants=0&jour=2026-12-18" | grep -o '<li>.*</li>'
-<li>Séjour minimal : 5 nuits sur cette période (3 demandées).</li> et curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-12-20&depart=2027-12-23&adultes=2&enfants=0&jour=2026-12-18" | grep -o '<li>.*</li>\|Demande acceptable'
-Demande acceptable | |
-| 8 | | | | | | |
-## Relectures croisées
+|:---:|:---:|:---:|---|:---:|---|---|
+| 0 | 18 décembre, 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille : 2/5 places, refus de la demande. | Oubli de l'arrondi supérieur, corrigé. |
+| 1 | 18 décembre, 11h44 | R1 | Création de `validation.php` et `DevisController` | `5a74462` | — | — |
+| 2 | 18 décembre, 11h52 | R3 | Implémentation de la méthode `capacite()` et appel dans `controler()` | `12ca11f` | `curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-02-13&adultes=2&enfants=5&jour=2026-12-18" \| grep -o '<li>.*</li>'` | 5 places nécessaires pour un bungalow de 4 places. |
+| 3 | 18 décembre, 12h04 | R4 | Implémentation des fonctions de vérification du nombre d'adultes et de la durée du séjour | `5295b8f` | Vérification d'un séjour de 31 nuits et d'une réservation sans adulte. | Résultats : séjour limité à 30 nuits et présence d'au moins un adulte obligatoire. |
+| 5 | 18 décembre, 12h50 | R5 | Création de `src/Saisons.php` et `verif-saisons.php` | `4b2be1e` | `php -r "require 'vendor/autoload.php'; echo Bungalows\Saisons::coefficient('2027-07-15'), PHP_EOL;"` | Résultat attendu : `1.50`. |
+| 6 | 18 décembre, 13h19 | R6 | Création de `src/tarif.php` et `verif-tarif.php` | `c2dc973` | `php verif-tarif.php` | OK : 9 cas vérifiés. Sous-total : 612000 (attendu : 612000). |
+| 7 | 18 décembre, 13h35 | R7 | Ajout des fonctions `nuitsMinimum()` et `sejourMinimal()` dans `src/validation.php` | `1e243b5` | Vérification d'un séjour de 3 nuits pendant une période exigeant 5 nuits minimum, puis d'un séjour acceptable. | Résultats : séjour minimal de 5 nuits et deuxième demande acceptée. |
+| 8 | 18 Decembre 14h13 |R13 |ajout dans src/annualation.php et verif-annulaion |``| | |
+| 9| | | | | | |
+---
 
-À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
+## 2. Relectures croisées
 
-| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+À la fin de chaque niveau, le code du binôme est relu afin de vérifier son fonctionnement et de proposer des améliorations.
 
-## Étiquettes de fin de niveau posées par moi
+| Niveau | Hash du commit relu | Remarque faite au binôme | Suite donnée (hash) |
+|:---:|:---:|---|:---:|
+| 1 | — | — | — |
+| 2 | — | — | — |
+| 3 | — | — | — |
 
-| Niveau | Étiquette Git | Hash |
-|---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+---
+
+## 3. Étiquettes de fin de niveau posées par moi
+
+| Niveau | Étiquette Git | Hash du commit |
+|:---:|:---:|:---:|
+| 1 | `niveau-1` | `1e243b5` |
+| 2 | `niveau-2` | `1e243b5` |
 | 3 | `niveau-3` | |
+
