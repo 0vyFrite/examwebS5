@@ -1,12 +1,6 @@
 <?php
-declare(strict_types=1);
-
 namespace Bungalows;
 
-/**
- * Contrôle d'une demande de séjour (niveau 1 : R1, R3, R4).
- * Aucune lecture de la date du jour ici : elle est toujours passée en paramètre.
- */
 final class Validation
 {
     /**
@@ -36,6 +30,27 @@ final class Validation
         return $erreurs;
     }
 
+    
+    //  R4 : un séjour dure 30 nuits au plus.
+    
+    public static function duree(string $arrivee, string $depart): array
+    {
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        if ($nuits > 30) {
+            return ["Le séjour dure $nuits nuits : 30 nuits au plus."];
+        }
+        return [];
+    }
+
+    /** R4 : il faut au moins un adulte. */
+    public static function adulte(int $adultes): array
+    {
+        if ($adultes < 1) {
+            return ['Il faut au moins un adulte.'];
+        }
+        return [];
+    }
+
     /**
      * R3 : retourne la liste des refus sur la capacité.
      * Places occupées = adultes + enfants/2 (arrondi à l'entier supérieur,
@@ -52,16 +67,8 @@ final class Validation
         }
         return [];
     }
-    public function get ()
-    {
-
-    }
 
     /**
-     * Contrôle complet de la demande. Retourne la liste des refus.
-     * Procédure (section 2.4) : un refus sur les dates s'affiche seul ;
-     * sinon durée, adulte et capacité s'affichent ensemble.
-     *
      * @param array $demande   champs du formulaire (voir demande() dans public/index.php)
      * @param ?array $bungalow ligne de la table bungalow, ou null si le numéro n'existe pas
      */
@@ -74,7 +81,11 @@ final class Validation
         if ($erreurs !== []) {
             return $erreurs;
         }
-        // Tâche suivante : durée et adulte (R4).
-        return self::capacite($demande['adultes'], $demande['enfants'], (int) $bungalow['capacite']);
+        // Les refus de durée, d'adulte et de capacité s'affichent ensemble.
+        return array_merge(
+            self::duree($demande['arrivee'], $demande['depart']),
+            self::adulte($demande['adultes']),
+            self::capacite($demande['adultes'], $demande['enfants'], (int) $bungalow['capacite'])
+        );
     }
 }
