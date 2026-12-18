@@ -1,8 +1,9 @@
-# Journal d'usage de l'IA individuel
+# Journal d'usage de l'IA individuel (exemple rempli)
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAKOTO Andrianina
+**Numéro étudiant :** ETU1
+**Binôme avec :** RASOA Miora (ETU2)
+
 
 ## Règle
 

@@ -1,8 +1,9 @@
-# Journal de bord individuel
+# Journal de bord individuel (exemple rempli)
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** JAOFERA REGINALDO JOHANE
+**Numéro étudiant :** ETU004162
+**Binôme avec :** RAKOTOZANANY Andriamanana Ny Aina Andy (ETU4028)
+
 
 ## Mode d'emploi
 
