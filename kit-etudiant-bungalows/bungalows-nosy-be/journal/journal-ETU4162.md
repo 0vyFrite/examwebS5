@@ -1,8 +1,8 @@
-# Journal de bord individuel
+# Journal de bord individuel (exemple rempli)
 
-**Nom et prénom :** RAKOTOZANANY Andriamanana Ny Aina Andy
-**Numéro étudiant :** ETU4028
-**Binôme avec :** JAOFERA Reginaldo Johane (ETU4162)
+**Nom et prénom :** JAOFERA REGINALDO JOHANE
+**Numéro étudiant :** ETU004162
+**Binôme avec :** RAKOTOZANANY Andriamanana Ny Aina Andy (ETU4028)
 
 ## Mode d'emploi
 
