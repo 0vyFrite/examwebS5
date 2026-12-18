@@ -21,7 +21,7 @@ role: donne a saison d'une nuit et sert a gerer les coefficient de saison
 3- class Tarif
 role : gere  les detail par nuit  , le prix de nuit avec saison
 4-class annulation 
-role:calcul les penaliter d'une annulation ,le remboursement.
+role:pourcentage des penaliter d'une annulation ,le remboursement.
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |

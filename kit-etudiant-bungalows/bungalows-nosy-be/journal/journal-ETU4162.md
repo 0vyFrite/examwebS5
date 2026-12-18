@@ -19,7 +19,8 @@
 | 5 | 18/12 13h19 | 2 | Prix d'une nuit avec majoration du week-end (R6) | `c2dc973` | Vanille : jeudi 4 fév. 180 000 ; vendredi 5 fév. 216 000 ; vendredi 16 juil. 324 000 ; sous-total 4→7 fév. 612 000 : `verif-tarif.php` OK | Arrondi avec `intdiv(valeur + 5000, 10000)`, une seule division à la fin |
 | 6 | 18/12 13h35 | 2 | Contrôle du séjour minimal (R7) | `1e243b5` | 24→27 déc. 2027 : refus (5 nuits) ; 14→16 juil. 2027 : refus (3 nuits) ; 20→23 déc. 2027 : accepté | Test sur toutes les nuits ; la zone des 5 nuits (24 déc.→1er janv.) est plus étroite que la haute saison |
 | 7 | 18/12 14h13 | 3 | Pénalité d'annulation (R13) | `93c739a` | Rakoto (net 456 000, versé 137 000) : 27 déc. 2026 → 0 / remb. 137 000 ; 3 janv. 2027 → 136 800 / remb. 200 ; 5 janv. 2027 → 319 200 / reste dû 182 200 : `verif-annulation.php` OK | Bornes 13, 6, 2, 1 et 0 jour vérifiées ; arrivée dépassée = 100 % |
-| 8| 18/12 14h39| | | | | |
+| 8 | 18/12 HHhMM | 3 | Seuils d'annulation doublés en haute saison (R14) | `ab17606` | Vanille 10→15 août 2027 (net 1 458 000, versé 438 000) : 13 juil. 28 j → 0, remb. 438 000 ; 28 juil. 13 j → 1 020 600, reste dû 582 600 ; 6 août 4 j → 1 020 600 ; 7 août 3 j → 1 458 000, reste dû 1 020 000 | Seule la nuit d'arrivée compte : arrivée le 14 juillet = seuils normaux, arrivée le 15 juillet = seuils doublés |
+
 ---
 
 ## 2. Relectures croisées
