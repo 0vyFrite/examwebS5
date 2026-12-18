@@ -68,7 +68,6 @@ final class Reservation
             $db->exec('COMMIT');
             return ['ok' => true, 'message' => "Réservation n°$id enregistrée.", 'id' => $id];
         } catch (Throwable $e) {
-            // Toute exception → ROLLBACK (la transaction est fermée dans tous les cas)
             if ($db->inTransaction()) {
                 $db->exec('ROLLBACK');
             }
