@@ -1,9 +1,7 @@
 # Journal d'usage de l'IA individuel (exemple rempli)
-
-**Nom et prénom :** RAKOTO Andrianina
-**Numéro étudiant :** ETU1
-**Binôme avec :** RASOA Miora (ETU2)
-
+**Nom et prénom :** JAOFERA REGINALDO JOHANE  
+**Numéro étudiant :** ETU004162  
+**Binôme :** RAKOTOZANANY Andriamanana Ny Aina Andy (ETU4028)
 
 ## Règle
 
@@ -27,6 +25,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
+
 2. Une chose comprise grâce à elle :
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
 
