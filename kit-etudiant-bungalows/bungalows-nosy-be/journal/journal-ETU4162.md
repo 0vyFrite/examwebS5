@@ -21,7 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | | | | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
-
+| 4 | | | | | | |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
