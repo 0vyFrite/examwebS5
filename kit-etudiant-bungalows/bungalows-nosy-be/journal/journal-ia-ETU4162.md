@@ -11,7 +11,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 
 ## Mode d'emploi
 
-Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par exemple `journal/journal-ia-ETU1234.md`. Chaque personne du binôme tient son propre fichier. Validez-le et poussez-le avec le reste (`git push`) : il fait partie du dépôt public.
+Copiez ce modèle sous le nom `journal-ia-ETU4162` suivi de **votre** numéro, par exemple `journal/journal-ia-ETU1234.md`. Chaque personne du binôme tient son propre fichier. Validez-le et poussez-le avec le reste (`git push`) : il fait partie du dépôt public.
 
 ## Journal
 
