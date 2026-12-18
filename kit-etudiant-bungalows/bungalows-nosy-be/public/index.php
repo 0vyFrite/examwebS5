@@ -11,13 +11,7 @@ use Bungalows\Base;
 use Bungalows\Validation;
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
-/**
- * Affiche la page. Variables transmises à la vue (toutes facultatives) :
- *   saisie    : tableau des champs du formulaire, pour les réafficher
- *   resultat  : ['erreurs' => [textes], 'lignes' => [[libellé, valeur], ...],
- *                'detail' => [[nuit, prix], ...], 'reservable' => true|false]
- *   message   : ['type' => 'ok' | 'erreur', 'texte' => '...']
- */
+
 function page(array $extra = []): void
 {
     $db = Base::ouvrir();
@@ -55,7 +49,7 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
+
 
 Flight::route('POST /devis', function () {
     $demande = demande();
@@ -66,6 +60,11 @@ Flight::route('POST /devis', function () {
     $bungalow = $stmt->fetch() ?: null;
 
     $erreurs = Validation::controler($db, $demande, $bungalow, $jour);
+        $erreurs = Validation::controler($demande, $bungalow, $jour);
+    if ($erreurs === []) {
+        $erreurs = Validation::sejourMinimal($demande['arrivee'], $demande['depart']);
+     
+    }
     // Niveau 1, personne B 
 
     page([
