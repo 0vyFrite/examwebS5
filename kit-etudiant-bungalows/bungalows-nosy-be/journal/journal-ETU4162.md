@@ -24,9 +24,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-02-13&adultes=0&enfants=1&jour=2026-12-18" | grep -o '<li>.*</li>'
 <li>Le séjour dure 31 nuits : 30 nuits au plus.</li>
 <li>Il faut au moins un adulte.</li>| |
-| 5 |18 decembre 12h50|R5|src/Saisons.php et verif-saisons.php|``|johane@johane-OMEN-by-HP-Laptop:~/S5/MRrojo/18-DECEMBRE-2026/examwebS5/kit-etudiant-bungalows/bungalows-nosy-be$ php -r "require 'vendor/autoload.php'; echo Bungalows\Saisons::coefficient('2027-07-15'), PHP_EOL;";"
+| 5 |18 decembre 12h50|R5|src/Saisons.php et verif-saisons.php| `4b2be1e`|php -r "require 'vendor/autoload.php'; echo Bungalows\Saisons::coefficient('2027-07-15'), PHP_EOL;""|
 150 | |
-| 6 | | | | | | |
+| 6 |18 Decembre 13h19| R6|src/tarif.php et verif-tarif.php|``| php verif-tarif.php  OK : 9 cas Sous-total : 612000 (attendu 612000)| |
 | 7 | | | | | | |
 | 8 | | | | | | |
 ## Relectures croisées
