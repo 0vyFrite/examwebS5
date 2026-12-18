@@ -68,6 +68,33 @@ final class Validation
         return [];
     }
 
+    public static function nuitsMinimum(string $arrivee, string $depart): int
+    {
+        $minimum = 1;
+        foreach(Dates::nuits($arrivee, $depart) as $nuit)
+        {
+             $md = substr($nuit, 5); // « MM-JJ »
+            if ($md >= '12-24' || $md <= '01-01') {
+                return 5; // le plus fort : inutile de regarder les autres nuits
+            }
+            if (Saisons::estHaute($nuit)) {
+                $minimum = 3;
+            }
+        }
+        return $minimum;
+    }
+    /** R7 : retourne la liste des refus sur le séjour minimal. */
+    public static function sejourMinimal(string $arrivee, string $depart): array
+    {
+        $minimum = self::nuitsMinimum($arrivee, $depart);
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        if ($nuits < $minimum) {
+            return ["Séjour minimal : $minimum nuits sur cette période ($nuits demandées)."];
+        }
+        return [];
+    }
+
+
     /**
      * @param array $demande   champs du formulaire (voir demande() dans public/index.php)
      * @param ?array $bungalow ligne de la table bungalow, ou null si le numéro n'existe pas

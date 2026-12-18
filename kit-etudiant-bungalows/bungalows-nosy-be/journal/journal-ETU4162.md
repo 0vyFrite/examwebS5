@@ -24,10 +24,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-02-13&adultes=0&enfants=1&jour=2026-12-18" | grep -o '<li>.*</li>'
 <li>Le séjour dure 31 nuits : 30 nuits au plus.</li>
 <li>Il faut au moins un adulte.</li>| |
-| 5 |18 decembre 12h50|R5|src/Saisons.php et verif-saisons.php| `4b2be1e`|php -r "require 'vendor/autoload.php'; echo Bungalows\Saisons::coefficient('2027-07-15'), PHP_EOL;""|
-150 | |
-| 6 |18 Decembre 13h19| R6|src/tarif.php et verif-tarif.php|``| php verif-tarif.php  OK : 9 cas Sous-total : 612000 (attendu 612000)| |
-| 7 | | | | | | |
+| 5 |18 decembre 12h50|R5|src/Saisons.php et verif-saisons.php| `4b2be1e`|php -r "require 'vendor/autoload.php'; echo Bungalows\Saisons::coefficient('2027-07-15'), PHP_EOL;""150| |
+| 6 |18 Decembre 13h19| R6|src/tarif.php et verif-tarif.php|`c2dc973`| php verif-tarif.php  OK : 9 cas Sous-total : 612000 (attendu 612000)| |
+| 7 |18 decembre 13h35 |R7| src/validation: function nuitsMinimum et sejourMinimal|``|curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-12-24&depart=2027-12-27&adultes=2&enfants=0&jour=2026-12-18" | grep -o '<li>.*</li>'
+<li>Séjour minimal : 5 nuits sur cette période (3 demandées).</li> et curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-12-20&depart=2027-12-23&adultes=2&enfants=0&jour=2026-12-18" | grep -o '<li>.*</li>\|Demande acceptable'
+Demande acceptable | |
 | 8 | | | | | | |
 ## Relectures croisées
 
