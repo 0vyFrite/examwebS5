@@ -35,7 +35,7 @@ final class Disponibilite
         $stmt->execute([':b' => $idBungalow, ':arrivee' => $arrivee, ':depart' => $depart]);
         $nbFermeture = (int) $stmt->fetchColumn();
 
-        return $nbRerervation + $nbFerm;
+        return $nbRerervation + $nbFermeture;
     }
 
     public static function estLibre(
