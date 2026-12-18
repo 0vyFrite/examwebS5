@@ -17,14 +17,15 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 |11h 44  |R1 | validation.php et DevisController| `5a74462` || |
-| 2 |11h 52|R3 | method capacite() , appel dans controler()| `12ca11f` | 5 places nécessaires pour un bungalow de 4 places| |
-| 3 |12h04 |R4|fonction adulte et duree |``|curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-03-13&adultes=2&enfants=0&jour=2026-12-18" | grep -o '<li>.*</li>'
+| 0 |18 decembre 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
+| 1 |18 decembre 11h 44  |R1 | validation.php et DevisController| `5a74462` || |
+| 2 |18 decembre 11h 52|R3 | method capacite() , appel dans controler()| `12ca11f` | curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-02-13&adultes=2&enfants=5&jour=2026-12-18" | grep -o '<li>.*</li>' 5 places nécessaires pour un bungalow de 4 places| |
+| 3 |18 decembre 12h04 |R4|fonction adulte et duree |`5295b8f`|curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-03-13&adultes=2&enfants=0&jour=2026-12-18" | grep -o '<li>.*</li>'
 curl -s -X POST localhost:8000/devis -d "id_bungalow=2&arrivee=2027-02-10&depart=2027-02-13&adultes=0&enfants=1&jour=2026-12-18" | grep -o '<li>.*</li>'
 <li>Le séjour dure 31 nuits : 30 nuits au plus.</li>
 <li>Il faut au moins un adulte.</li>| |
-| 5 | | | | | | |
+| 5 |18 decembre 12h50|R5|src/Saisons.php et verif-saisons.php|``|johane@johane-OMEN-by-HP-Laptop:~/S5/MRrojo/18-DECEMBRE-2026/examwebS5/kit-etudiant-bungalows/bungalows-nosy-be$ php -r "require 'vendor/autoload.php'; echo Bungalows\Saisons::coefficient('2027-07-15'), PHP_EOL;";"
+150 | |
 | 6 | | | | | | |
 | 7 | | | | | | |
 | 8 | | | | | | |
